@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin | BITE-NOW</title>
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/app.css">
+</head>
+<body>
+    <div class="desktop-layout">
+        <aside class="sidebar">
+            <div class="sidebar-logo">BITE-NOW</div>
+            <p class="muted">Administración interna</p>
+            <nav class="sidebar-nav">
+                <a class="btn btn-soft" href="dashboard.html">Dashboard</a>
+                <a class="btn btn-primary" href="create-restaurant.html">Crear restaurante</a>
+                <button class="btn btn-outline" onclick="logout()">Cerrar sesión</button>
+            </nav>
+        </aside>
+        <div class="workspace">
+            <header class="app-header"><h1>Admin</h1><p class="muted">Gestión interna de restaurantes. Las cuentas de restaurante no se crean desde el registro público.</p></header>
+            <main class="app-content dashboard-grid">
+                <section class="grid dashboard-stats">
+                    <article class="card stat-card"><span class="muted">Restaurantes</span><strong id="statRestaurants">0</strong></article>
+                    <article class="card stat-card"><span class="muted">Ubicación base</span><strong style="font-size:18px;">EIA Palmas</strong></article>
+                </section>
+                <section class="card panel-card">
+                    <div class="toolbar" style="margin-top:0;">
+                        <div>
+                            <h2>Restaurantes registrados</h2>
+                            <p class="muted">Listado de cuentas internas disponibles para crear promociones.</p>
+                        </div>
+                        <a class="btn btn-primary" href="create-restaurant.html">Nuevo restaurante</a>
+                    </div>
+                    <br>
+                    <div class="table-wrap">
+                        <table class="admin-table">
+                            <thead><tr><th>Restaurante</th><th>Dirección</th><th>Teléfono</th><th>Coordenadas</th></tr></thead>
+                            <tbody id="restaurantsBody"><tr><td colspan="4">Cargando...</td></tr></tbody>
+                        </table>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+    <script src="../js/api.js"></script>
+    <script src="../js/guards.js"></script>
+    <script>
+        async function loadAdminDashboard() {
+            const user = await requireAuth(["admin"]);
+            if (!user) return;
+            const body = document.getElementById("restaurantsBody");
+            try {
+                const data = await apiRequest("/restaurants/");
+                document.getElementById("statRestaurants").textContent = data.restaurants.length;
+                if (!data.restaurants.length) {
+                    body.innerHTML = '<tr><td colspan="4">No hay restaurantes registrados.</td></tr>';
+                    return;
+                }
+                body.innerHTML = data.restaurants.map(r => `
+                    <tr>
+                        <td><strong>${r.restaurant_name}</strong><br><span class="muted">${r.description || "Sin descripción"}</span></td>
+                        <td>${r.address}</td>
+                        <td>${r.phone || "-"}</td>
+                        <td>${Number(r.latitude).toFixed(5)}, ${Number(r.longitude).toFixed(5)}</td>
+                    </tr>
+                `).join("");
+            } catch {
+                body.innerHTML = '<tr><td colspan="4">No pudimos cargar los restaurantes.</td></tr>';
+            }
+        }
+        loadAdminDashboard();
+    </script>
+</body>
+</html>

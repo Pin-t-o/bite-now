@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | BITE-NOW</title>
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+    <main class="auth-shell">
+        <section class="auth-card">
+        <a class="auth-back" href="index.html">←</a>
+        <h1 class="auth-title">Welcome Back</h1>
+        <p class="auth-subtitle">Login to discover great deals</p>
+        <div id="generalMessage" class="hidden"></div>
+        <form id="loginForm" class="auth-form" novalidate>
+            <div class="field">
+                <label for="email">Email</label>
+                <input id="email" class="input" type="email" placeholder="your@email.com">
+                <p id="emailError" class="field-error"></p>
+            </div>
+            <div class="field">
+                <label for="password">Password</label>
+                <input id="password" class="input" type="password" placeholder="Enter your password">
+                <p id="passwordError" class="field-error"></p>
+            </div>
+            <button class="btn btn-primary" type="submit">Login</button>
+        </form>
+        <p class="auth-footer"><a href="forgot-password.html">Forgot password?</a></p>
+        <p class="auth-footer">Don't have an account? <a href="register.html">Register here</a></p>
+    </section>
+    </main>
+    <script src="js/api.js"></script>
+    <script src="js/login.js"></script>
+</body>
+</html>

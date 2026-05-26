@@ -1,0 +1,68 @@
+.search-row { display: flex; gap: 10px; align-items: center; margin-top: 20px; }
+.search-wrap { flex: 1; position: relative; }
+.search-wrap span { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 22px; }
+.search-wrap input { padding-left: 56px; }
+.toolbar { display: flex; align-items: center; justify-content: space-between; margin: 20px 0 0; gap: 14px; flex-wrap: wrap; }
+.toolbar-left, .toolbar-right { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.results-info { margin-bottom: 20px; color: var(--muted); font-size: 18px; }
+#promotionsGrid { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.promo-card { overflow: hidden; display: flex; flex-direction: column; }
+.promo-image { height: 180px; background: #f2f2f4; display: flex; align-items: center; justify-content: center; color: #aaa; font-size: 64px; position: relative; }
+.promo-badge { position: absolute; left: 10px; top: 10px; background: var(--success); color: white; padding: 8px 16px; border-radius: 999px; font-size: 14px; font-weight: 800; }
+.promo-body { padding: 22px 20px; display: flex; flex-direction: column; flex: 1; }
+.promo-body h3 { font-size: 22px; margin-bottom: 8px; }
+.promo-meta { display: flex; justify-content: space-between; gap: 12px; color: var(--muted); margin: 12px 0 18px; }
+.price-row { display: flex; align-items: baseline; gap: 10px; margin-bottom: 16px; }
+.price-row .old { color: var(--muted); text-decoration: line-through; }
+.price-row .new { color: var(--primary); font-size: 22px; font-weight: 900; }
+.promo-actions { display: grid; gap: 10px; margin-top: auto; }
+.already { padding: 14px; background: #edf8f1; color: #138342; border-radius: 14px; text-align: center; font-weight: 900; }
+.empty-state { text-align: center; padding: 42px 20px; color: var(--muted); }
+.empty-state strong { display: block; color: var(--text); font-size: 20px; margin-bottom: 8px; }
+.load-more { width: 100%; margin-top: 20px; }
+.profile-card { padding: 22px; display: grid; gap: 12px; }
+.profile-card strong { color: var(--text); }
+.logout { width: 100%; margin-top: 20px; }
+
+.map-page { height: 100vh; width: min(1180px, 100%); margin: 0 auto; position: relative; background: #d8ebff; }
+#map { width: 100%; height: 100%; z-index: 1; }
+.map-controls { position: absolute; top: 20px; left: 20px; right: 20px; z-index: 10; display: flex; justify-content: space-between; align-items: center; pointer-events: none; }
+.map-controls button, .map-controls a { pointer-events: auto; }
+.map-panel { position: absolute; left: 20px; right: 20px; bottom: 78px; z-index: 10; background: white; border-radius: 20px; box-shadow: var(--shadow); max-height: min(300px, 36vh); overflow-y: auto; }
+.map-item { padding: 18px 20px; border-bottom: 1px solid var(--line); display: grid; gap: 6px; cursor: pointer; }
+.map-item:hover { background: #fafafa; }
+.map-item:last-child { border-bottom: 0; }
+.map-item h3 { font-size: 18px; }
+.stale { position: absolute; top: 82px; left: 20px; right: 20px; background: #fff5da; color: #7a5100; padding: 12px 14px; border-radius: 14px; z-index: 12; font-weight: 800; }
+
+.table-wrap { width: 100%; overflow-x: auto; border-radius: 16px; border: 1px solid var(--line); }
+.admin-table, .restaurant-table { width: 100%; border-collapse: collapse; background: white; min-width: 720px; }
+.admin-table th, .admin-table td, .restaurant-table th, .restaurant-table td { text-align: left; border-bottom: 1px solid var(--line); padding: 14px 12px; font-size: 14px; vertical-align: middle; }
+.admin-table th, .restaurant-table th { background: #fafafa; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.status { border-radius: 999px; padding: 5px 10px; font-size: 12px; font-weight: 900; display: inline-block; }
+.status.active { background: #e5f8ed; color: #138342; }
+.status.sold_out, .status.inactive, .status.deleted, .status.cancelled, .status.expired { background: #ffe8ec; color: #b91f31; }
+.form-card { display: grid; gap: 4px; max-width: 760px; }
+.form-card .btn { width: 100%; }
+.panel-card { padding: 18px; }
+.dashboard-stats { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+.stat-card { padding: 18px; border-left: 4px solid var(--primary); }
+.stat-card strong { display: block; font-size: 28px; margin-top: 6px; }
+
+@media (min-width: 900px) {
+    .app-content.dashboard-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    .map-panel { left: 32px; right: auto; width: 430px; bottom: 32px; }
+}
+
+@media (max-width: 760px) {
+    #promotionsGrid { grid-template-columns: 1fr; }
+    .toolbar { align-items: stretch; }
+    .toolbar-left, .toolbar-right { width: 100%; }
+    .toolbar-right a { flex: 1; }
+    .map-page { width: 100%; }
+    .map-panel { left: 18px; right: 18px; }
+}

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home | BITE-NOW</title>
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/app.css">
+</head>
+<body>
+    <div class="page-shell">
+        <header class="app-header">
+            <h1>Discover Deals</h1>
+            <p class="muted">Hola, <span id="profileName">usuario</span></p>
+            <div class="search-row">
+                <div class="search-wrap"><span>⌕</span><input id="searchInput" class="input" placeholder="Search restaurants..."></div>
+            </div>
+            <div class="toolbar">
+                <div class="toolbar-left"><button class="btn btn-soft">☷ Filters</button></div>
+                <div class="toolbar-right"><a class="btn btn-primary" href="home.html">☷</a><a class="btn btn-soft" href="map.html">🗺</a></div>
+            </div>
+        </header>
+        <main class="app-content">
+            <p id="resultInfo" class="results-info">Cargando promociones...</p>
+            <div id="stateBox" class="hidden"></div>
+            <section id="promotionsGrid" class="grid"></section>
+            <button id="loadMoreBtn" class="btn btn-soft load-more hidden">Cargar más</button>
+        </main>
+        <nav class="bottom-nav">
+            <a class="active" href="home.html"><span class="nav-icon">⌂</span>Home</a>
+            <a href="map.html"><span class="nav-icon">🗺</span>Map</a>
+            <a href="profile.html"><span class="nav-icon">♙</span>Profile</a>
+        </nav>
+    </div>
+    <div id="couponModal" class="modal-backdrop hidden">
+        <div class="modal">
+            <h2>Reserva confirmada</h2>
+            <p class="muted">Tu código de cupón es:</p>
+            <div id="couponText" class="coupon-code"></div>
+            <button class="btn btn-primary" onclick="closeCouponModal()">Entendido</button>
+        </div>
+    </div>
+    <script src="../js/api.js"></script>
+    <script src="../js/guards.js"></script>
+    <script src="../js/consumer-home.js"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Promotion | BITE-NOW</title>
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/app.css">
+</head>
+<body>
+    <div class="desktop-layout">
+        <aside class="sidebar">
+            <div class="sidebar-logo">BITE-NOW</div>
+            <p class="muted">Panel restaurante</p>
+            <nav class="sidebar-nav">
+                <a class="btn btn-soft" href="dashboard.html">Dashboard</a>
+                <a class="btn btn-primary" href="create-promotion.html">Crear promoción</a>
+                <button class="btn btn-outline" onclick="logout()">Cerrar sesión</button>
+            </nav>
+        </aside>
+        <div class="workspace">
+            <header class="app-header"><h1>Crear promoción</h1><p class="muted">Registra una oferta activa para consumidores cercanos a la EIA.</p></header>
+            <main class="app-content">
+                <section class="card panel-card">
+                    <div id="generalMessage" class="hidden"></div>
+                    <form id="promotionForm" class="grid form-card">
+                        <div class="field"><label>Título</label><input id="title" class="input" required></div>
+                        <div class="field"><label>Descripción</label><textarea id="description"></textarea></div>
+                        <div class="field"><label>Descuento</label><input id="discount" class="input" placeholder="20%, 2x1, etc."></div>
+                        <div class="field"><label>Precio original</label><input id="originalPrice" class="input" type="number"></div>
+                        <div class="field"><label>Precio promoción</label><input id="promoPrice" class="input" type="number"></div>
+                        <div class="field"><label>Stock</label><input id="stock" class="input" type="number" min="0" required></div>
+                        <div class="field"><label>Válida hasta</label><input id="validUntil" class="input" type="datetime-local" required></div>
+                        <div class="field"><label>Imagen URL</label><input id="imageUrl" class="input"></div>
+                        <button class="btn btn-primary" type="submit">Crear promoción</button>
+                    </form>
+                </section>
+            </main>
+        </div>
+    </div>
+    <script src="../js/api.js"></script>
+    <script src="../js/guards.js"></script>
+    <script src="../js/restaurant.js"></script>
+    <script>requireAuth(["restaurant"]);</script>
+</body>
+</html>

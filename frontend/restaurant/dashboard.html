@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant Dashboard | BITE-NOW</title>
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/app.css">
+</head>
+<body onload="loadRestaurantDashboard()">
+    <div class="desktop-layout">
+        <aside class="sidebar">
+            <div class="sidebar-logo">BITE-NOW</div>
+            <p class="muted" id="sidebarRestaurantName">Panel restaurante</p>
+            <nav class="sidebar-nav">
+                <a class="btn btn-soft" href="dashboard.html">Dashboard</a>
+                <a class="btn btn-primary" href="create-promotion.html">Crear promoción</a>
+                <button class="btn btn-outline" onclick="logout()">Cerrar sesión</button>
+            </nav>
+        </aside>
+        <div class="workspace">
+            <header class="app-header">
+                <h1 id="restaurantName">Restaurante</h1>
+                <p class="muted">Gestiona promociones, stock y reservas desde una vista operativa.</p>
+            </header>
+            <main class="app-content dashboard-grid">
+                <section class="grid dashboard-stats">
+                    <article class="card stat-card"><span class="muted">Promociones</span><strong id="statPromotions">0</strong></article>
+                    <article class="card stat-card"><span class="muted">Activas</span><strong id="statActive">0</strong></article>
+                    <article class="card stat-card"><span class="muted">Reservas</span><strong id="statReservations">0</strong></article>
+                    <article class="card stat-card"><span class="muted">Stock total</span><strong id="statStock">0</strong></article>
+                </section>
+
+                <section class="card panel-card">
+                    <div class="toolbar" style="margin-top:0;">
+                        <div>
+                            <h2>Mis promociones</h2>
+                            <p class="muted">Revisa estado, cupos disponibles y elimina promociones.</p>
+                        </div>
+                        <a class="btn btn-primary" href="create-promotion.html">Nueva promoción</a>
+                    </div>
+                    <br>
+                    <div class="table-wrap">
+                        <table class="restaurant-table">
+                            <thead><tr><th>Promo</th><th>Stock</th><th>Estado</th><th>Vence</th><th>Acción</th></tr></thead>
+                            <tbody id="promotionsBody"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="card panel-card">
+                    <h2>Reservas recibidas</h2>
+                    <p class="muted">Cupones generados por los consumidores.</p>
+                    <br>
+                    <div class="table-wrap">
+                        <table class="restaurant-table">
+                            <thead><tr><th>Promo</th><th>Cupón</th><th>Estado</th><th>Fecha</th></tr></thead>
+                            <tbody id="reservationsBody"></tbody>
+                        </table>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+    <script src="../js/api.js"></script>
+    <script src="../js/guards.js"></script>
+    <script src="../js/restaurant.js"></script>
+</body>
+</html>
